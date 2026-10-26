@@ -5,7 +5,7 @@
 // puis ont une parallaxe de profondeur au scroll selon leur classe "level-N".
 
 import { prefersReducedMotion, onMotionPreferenceChange } from "../utils/motion.js";
-import { hasGsap, hasScrollTrigger } from "../utils/env.js";
+import { hasGsap, hasScrollTrigger, BREAKPOINTS, maxWidthQuery } from "../utils/env.js";
 import { getControllerForElement } from "../components/decorative-videos.js";
 
 const START_DELAY = 0.5; // délai avant que l'animation ne démarre
@@ -19,6 +19,10 @@ const ITEM_EASE = "power3.out";
 const VIDEO_TRIGGER_OFFSET = 0.15;
 const VIDEO_TRIGGER_MIN_GAP = 0.15;
 const PARALLAX_STRENGTH = 60;
+
+// Textes de chaque côté de l'écran (mise en page du hero de la home) : même
+// entrée que le hero de la home (sections/home-header.js, playLoadEntrance).
+const SIDE_SELECTOR = ".home-header--title, .home-header-content";
 
 export function initProductHeaderReveal(root = document) {
   if (!hasGsap()) return;
@@ -166,9 +170,33 @@ export function initProductHeaderReveal(root = document) {
     parallaxTrigger = setupParallax();
   }
 
+  // Les textes sont masqués d'avance par le code personnalisé du site (comme
+  // ceux de la home) : on les fait entrer, ou on les affiche directement.
+  const sideEls = Array.from(section.querySelectorAll(SIDE_SELECTOR));
+
+  function playSideEntrance() {
+    if (!sideEls.length) return;
+    const isMobile = maxWidthQuery(BREAKPOINTS.tablet).matches;
+    gsap.set(sideEls, { willChange: "transform, opacity" });
+    gsap.fromTo(
+      sideEls,
+      { y: isMobile ? 30 : 60, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: isMobile ? 0.8 : 1,
+        ease: isMobile ? "power1.inOut" : "power3.inOut",
+        stagger: isMobile ? 0.15 : 0,
+        onComplete: () => gsap.set(sideEls, { willChange: "auto" }),
+      },
+    );
+  }
+
   if (prefersReducedMotion()) {
+    gsap.set(sideEls, { opacity: 1, y: 0 });
     applyStaticState();
   } else {
+    playSideEntrance();
     gsap.set(items, { opacity: 0 });
     const tl = playReveal();
     tl.eventCallback("onComplete", () => {

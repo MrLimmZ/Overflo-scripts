@@ -146,4 +146,20 @@ export function initNav(root = document) {
   panel.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => closeMenu({ restoreFocus: false }));
   });
+
+  // Lien de la page actuelle (w--current, mis à jour par Webflow après
+  // chaque transition Barba) : pas de navigation, on est déjà sur la page.
+  // Capture sur la navbar : passe avant Barba. Dans le menu mobile, le tap
+  // referme simplement le menu.
+  navbar.addEventListener(
+    "click",
+    (e) => {
+      const link = e.target.closest("a.w--current");
+      if (!link || !navbar.contains(link) || link.closest(".navbar-toggle")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (panel.contains(link)) closeMenu({ restoreFocus: false });
+    },
+    true,
+  );
 }

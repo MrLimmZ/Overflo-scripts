@@ -12,12 +12,10 @@
 
 /* Hero Product : il reprend les classes de mise en page du hero de la home,
    que le code personnalisé du site (réglages Webflow) masque partout en
-   attendant l'animation d'entrée de la home. Sur Product, cette animation
-   n'existe pas : on les affiche. L'écran garde sa propre apparition
-   (animations/product-header-reveal.js). */
-.product-header .home-header--title,
-.product-header .home-header-banner,
-.product-header .home-header-content {
+   attendant l'animation d'entrée de la home. Sur Product, le titre et le
+   texte ont la même entrée (animations/product-header-reveal.js) ; le
+   bandeau de l'écran est affiché, l'écran garde sa propre apparition. */
+.product-header .home-header-banner {
   opacity: 1;
 }
 
