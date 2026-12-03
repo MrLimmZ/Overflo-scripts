@@ -34,8 +34,8 @@ const CONTENT = {
   textMobile: "Download the app to get started.",
   reasons: [
     "Start with a few questions",
-    "Get a plan that fits your direction",
-    "Track your progress, anytime",
+    "Get a personalised plan",
+    "Track your progress at any time",
   ],
   close: "Close",
 };

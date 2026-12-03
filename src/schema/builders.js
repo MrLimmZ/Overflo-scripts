@@ -51,7 +51,7 @@ export function buildProductSchema() {
       name: "Overflo",
       serviceType: "Investment management",
       description:
-        "Overflo is a guided investment companion combining long-term wealth building with short-term flexibility, helping you invest confidently through a managed dual strategy.",
+        "Overflo is an investment companion designed to help you start confidently, stay consistent, and build wealth over time, using a diversified approach.",
       provider: ORG_REF,
       areaServed: "GB",
       url: "https://www.overflo.com/product",
@@ -103,7 +103,7 @@ export function buildPartnerSchema(root) {
     "@type": "AboutPage",
     name: "Overflo Partners — Trusted infrastructure",
     description:
-      "How Overflo keeps your investments secure through regulated brokerage, custodial, and infrastructure partners.",
+      "How Overflo helps keep your investments secure through regulated brokerage, custodial and infrastructure partners.",
     about: ORG_REF,
     url: "https://www.overflo.com/partner",
   };
@@ -136,7 +136,7 @@ export function buildPartnerSchema(root) {
 export function buildBlogListSchema(root) {
   const blog = {
     "@type": "Blog",
-    name: "Overflo Blog & Resources",
+    name: "Overflo Blog and resources",
     url: "https://www.overflo.com/resources",
   };
 

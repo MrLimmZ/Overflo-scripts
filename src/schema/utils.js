@@ -1,5 +1,5 @@
 // src/schema/utils.js
-
+import { MONTHS } from "../content/date-format.js";
 
 export function hasBarbaNamespace(root, name) {
   return Boolean(
@@ -15,11 +15,25 @@ export function pathnameStartsWith(prefix) {
 export function isRealUrl(url) {
   return Boolean(url) && url !== "#" && !url.startsWith("#");
 }
+// "4.8.2026", "04/08/2026" ou "4 August 2026" (sortie de formatDates) -> "2026-08-04".
 export function parseDmyDate(text) {
-  const match = (text || "").trim().match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
-  if (!match) return null;
-  const [, day, month, year] = match;
-  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  const value = (text || "").trim();
+
+  const numeric = value.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
+  if (numeric) {
+    const [, day, month, year] = numeric;
+    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  }
+
+  const written = value.match(/^(\d{1,2}) ([A-Za-z]+) (\d{4})$/);
+  if (written) {
+    const [, day, monthName, year] = written;
+    const monthIndex = MONTHS.findIndex((m) => m.toLowerCase() === monthName.toLowerCase());
+    if (monthIndex === -1) return null;
+    return `${year}-${String(monthIndex + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
+  }
+
+  return null;
 }
 
 export function getBreadcrumbEntities(root, selector = ".breadcrumbs") {

@@ -1,0 +1,16 @@
+// Listes CMS vides (ex. collection Customers filtrée sur
+// « Approved for publication » : aucun client validé = rien à afficher).
+// Ne vise que les listes dont l'Empty State porte la classe Webflow « empty »
+// (masquée) : les messages vides voulus (blog, recherche) ne sont pas touchés.
+
+// Le conteneur d'une liste vide disparaît : sans ça il reste un enfant
+// flex/grid vide et le gap du parent laisse un espace.
+.w-dyn-list:has(> .w-dyn-empty.empty) {
+  display: none;
+}
+
+// Bloc entier à cacher quand sa liste est vide : ajouter l'attribut
+// data-hide-if-empty sur le bloc dans Webflow (ex. section témoignages Home).
+[data-hide-if-empty]:has(.w-dyn-empty.empty) {
+  display: none;
+}
